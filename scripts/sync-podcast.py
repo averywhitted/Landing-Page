@@ -6,7 +6,7 @@
 
 The feed is the source of truth for each episode's title, date, length, description,
 links, season, and episode number, so edit those in Spotify for Podcasters, not in
-episodes.json. Never overwritten: slug and meta_description. An episode with no season
+episodes.json. Never overwritten: slug, meta_description and youtube_id. An episode with no season
 or number in the feed joins the latest season with the next free number.
 
 Titles written as "Guest: Headline" get a guest line, when the guest's name also
@@ -14,7 +14,14 @@ appears in the description. Any other title is shown as-is.
 
 An episode is published once Apple Podcasts lists it (the player needs Apple's
 episode id), usually a few hours after it shows up in the feed. Episodes removed from
-the feed are not deleted from the site. Standard library only.
+the feed are not deleted from the site.
+
+YouTube: an episode gets a video player once its full video is public on the channel.
+youtube_id is filled in from the channel's public feed (newest 15 uploads), matching a
+video whose title is the episode title, optionally followed by " | ..." (for example
+"Devon Meddock: They Asked You to be There | 90% of the Job EP 2"). Shorts are skipped.
+To set or fix one by hand, put the 11-character video id in episodes.json; the sync
+never overwrites it. Standard library only.
 """
 import argparse
 import json
@@ -33,8 +40,10 @@ DATA_PATH = ROOT / "podcast" / "episodes.json"
 ITUNES_NS = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 FIELD_ORDER = [
     "season", "number", "slug", "title", "guest", "headline", "guid", "published", "duration_seconds",
-    "apple_episode_id", "apple_episode_slug", "summary", "meta_description", "links",
+    "apple_episode_id", "apple_episode_slug", "youtube_id", "summary", "meta_description", "links",
 ]
+YOUTUBE_CHANNEL = "UC8XIy-wWaUVETdXTHpb7lwA"
+YT_NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 
 
 def fetch(url):
@@ -161,6 +170,43 @@ def apple_episodes(show_id):
     return found
 
 
+def title_key(text):
+    """Comparable form of a title: straight quotes, lower case, single spaces."""
+    return norm(text.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')).lower()
+
+
+def youtube_videos(channel_id):
+    """Full-length videos on the channel's public feed: [(title key, video id)]. Never fails the sync."""
+    try:
+        root = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"))
+    except Exception as err:  # noqa: BLE001 (YouTube being down must not stop the podcast sync)
+        print(f"YouTube feed not read ({err}); video players unchanged")
+        return []
+    videos = []
+    for entry in root.findall("a:entry", YT_NS):
+        vid = entry.findtext("yt:videoId", default="", namespaces=YT_NS)
+        link = entry.find("a:link", YT_NS)
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid) or (link is not None and "/shorts/" in link.get("href", "")):
+            continue
+        videos.append((title_key(entry.findtext("a:title", default="", namespaces=YT_NS)), vid))
+    return videos
+
+
+def match_youtube(episodes, videos):
+    """Fill in youtube_id for episodes without one. Returns the titles that got a video."""
+    found = []
+    for ep in episodes:
+        if ep.get("youtube_id"):
+            continue
+        key = title_key(ep["title"])
+        for title, vid in videos:
+            if title == key or title.startswith(key + " |"):
+                ep["youtube_id"] = vid
+                found.append(ep["title"])
+                break
+    return found
+
+
 def auto_meta_description(summary):
     text = summary if len(summary) <= 130 else summary[:130].rsplit(" ", 1)[0].rstrip(",;:.") + "..."
     return f"{text} 90% of the Job, hosted by Avery Whitted."
@@ -234,12 +280,14 @@ def main():
     feed = parse_feed(fetch(show["rss"]))
     apple = apple_episodes(show["apple_show_id"])
     added, updated, waiting = merge(episodes, feed, apple)
+    videos = match_youtube(episodes, youtube_videos(YOUTUBE_CHANNEL))
 
     data["episodes"] = [ordered(ep) for ep in sorted(episodes, key=lambda e: e["published"])]
     new_text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
     print(f"added:   {added or 'none'}")
     print(f"updated: {updated or 'none'}")
+    print(f"videos:  {videos or 'none'}")
     if waiting:
         print(f"waiting for Apple Podcasts to list: {waiting}")
     if args.dry_run:

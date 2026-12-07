@@ -101,6 +101,34 @@ def apple_embed(ep):
 APPLE_SHOW = f"https://podcasts.apple.com/us/podcast/{SHOW['apple_show_slug']}/id{SHOW['apple_show_id']}"
 
 
+def youtube_watch(ep):
+    return f"https://www.youtube.com/watch?v={ep['youtube_id']}"
+
+
+def video_panel(ep):
+    """The episode's full video (youtube-nocookie embed), when it's on YouTube."""
+    if not ep.get("youtube_id"):
+        return ""
+    return f"""
+            <section class="panel player watch" aria-label="Episode video">
+              <div class="player-head">
+                <span class="label">Watch</span>
+                <a class="ext" href="{esc(youtube_watch(ep))}" target="_blank" rel="noopener noreferrer">Open on YouTube &nearr;</a>
+              </div>
+              <div class="video-slot">
+                <iframe
+                  title="Watch: {esc(ep['title'])}"
+                  src="https://www.youtube-nocookie.com/embed/{esc(ep['youtube_id'])}?rel=0"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </section>
+"""
+
+
 def sort_control(target, small=False):
     """Newest/oldest toggle, wired up by podcast.js. Hidden until JS is available."""
     cls = "sort sort-sm" if small else "sort"
@@ -150,7 +178,7 @@ def head(title, description, canonical, jsonld, og_type="website"):
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/podcast/podcast.css" />
+    <link rel="stylesheet" href="/podcast/podcast.css?v={asset_version("podcast/podcast.css")}" />
     <link rel="stylesheet" href="/book/booking.css?v={asset_version("book/booking.css")}" />
     <script>document.documentElement.classList.add("js");</script>
     <script src="/podcast/podcast.js" defer></script>
@@ -356,7 +384,7 @@ def episode_page(i, ep):
               <h1 class="ep-title" id="ep-title">{esc(ep['headline'])}</h1>{guest_line}
               <p class="ep-meta"><span>{when(ep)}</span><span>{mins(ep)}</span></p>
             </section>
-
+{video_panel(ep)}
             <section class="panel player" aria-label="Episode player">
               <div class="player-head">
                 <span class="label">Listen</span>
@@ -424,7 +452,7 @@ def episode_page(i, ep):
                 "timeRequired": iso_duration(ep),
                 "inLanguage": "en-US",
                 "author": HOST,
-                "sameAs": apple_page(ep),
+                "sameAs": [apple_page(ep), youtube_watch(ep)] if ep.get("youtube_id") else apple_page(ep),
                 "partOfSeries": {"@type": "PodcastSeries", "name": SHOW["title"], "url": SHOW_URL},
             },
             breadcrumbs(("Home", f"{SITE}/"), ("Podcast", SHOW_URL), (ep["title"], canonical)),

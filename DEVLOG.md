@@ -1,12 +1,13 @@
 # Dev Log — averywhitted.com (site + booking service)
 
 ## Resume here
-_Updated 2026-11-01 12:38 EST · branch `master` @ `2f9d0e8` · working tree: uncommitted cutoff + late-receipt changes in `booking/src/templates.ts`, `settings.ts`, `bookings.ts`, test. Promo codes (79831b1) and the email fixes NOT released_
+_Updated 2026-12-06 23:05 EST · branch `podcast-youtube-embeds` (tip: "Podcast: embed each episode's YouTube video", not pushed; master = origin/master `f970e0d`) · podcast YouTube embeds committed on the branch, awaiting Avery's OK to push_
 
 **Project:** Avery's static site on GitHub Pages (master) plus the in-house booking service in `booking/` (Cloudflare Worker + D1, Stripe, Resend, iCloud CalDAV, Zoom), live at book.averywhitted.com since 2026-09-29.
 **Current goal:** Release two finished changes: Stripe promo codes from the admin page (needs a Stripe key permission first) and the fix that drops cancel links from emails sent after a session is over.
 
 **Where things stand:**
+- Podcast YouTube embeds (2026-12-06), branch `podcast-youtube-embeds`, not pushed: episode pages show a Watch panel (youtube-nocookie) when `youtube_id` is set; `scripts/sync-podcast.py` fills it from the channel feed (UC8XIy-wWaUVETdXTHpb7lwA) by title. Eps 11-12 matched; eps 5-9 match on their own once public on YouTube. Pushing = publishing (public site): Avery's call. Booking notes below are from 11/01 and may be stale.
 - `booking/src/promos.ts` (validation, plain-English errors) + `booking/src/stripe.ts` (`listPromotionCodes`, `createPromotionCode`, `setPromotionCodeActive`, pinned `Stripe-Version: 2024-06-20`). Endpoints `GET/POST /api/admin/promo-codes`, `POST /api/admin/promo-codes/:id/active`. Nothing stored in D1; no migration.
 - Admin (`booking/admin/app.js.txt`, `promoPanel`, `openNewPromo`, `setPromoActive`): list (working codes, "Show old codes" for off / used up / ended), New promo code dialog (code or "Make one up", % or $ off, optional last day, total uses, private note), Copy link (booking link with ?promo=), Turn off with Undo, Turn on. Booking link dialog suggests working codes.
 - Off-Stripe payments and 15-minute lengths: live since 2026-10-25 (`booking/src/offline.ts`, migration 0020).
@@ -36,6 +37,16 @@ _Updated 2026-11-01 12:38 EST · branch `master` @ `2f9d0e8` · working tree: un
 
 ## History
 <!-- newest first -->
+
+### 2026-12-06 23:05 — Podcast: embed each episode's YouTube video
+**Asked:** "update website's podcast section to include embedded youtube video for that episode" (part of the 90 POTJ YouTube backlog).
+**Done:**
+- `scripts/sync-podcast.py`: new `youtube_id` field (in FIELD_ORDER; never overwritten); `youtube_videos()` reads the channel's public Atom feed (newest 15, Shorts skipped, fails soft); `match_youtube()` matches the episode title, or title + " | ..." (YouTube titles are "<Guest>: <Headline> | 90% of the Job EP N").
+- `scripts/build-podcast.py`: `video_panel()` Watch section above the Apple player; JSON-LD `sameAs` becomes [Apple, YouTube] when there's a video; podcast.css link fingerprinted (`?v=`), like the booking assets.
+- `podcast/podcast.css`: `.video-slot` 16:9. Pages rebuilt; `episodes.json` now has ids for Maya Jackson (aUHjYbyYQSw) and Josh Marx (ThhcMxesBdo).
+**Decisions:** auto-match rather than hand-entering ids, so new uploads appear within one 6-hourly sync; youtube-nocookie for privacy.
+**State:** committed on branch `podcast-youtube-embeds` (fast-forwarded master to origin first). Checked in a local server: Josh Marx page shows the video above the audio player. Not pushed.
+**Next:** on Avery's OK, merge to master and push (push via the GitHub CLI login; Keychain helper hangs).
 
 ### 2026-11-01 12:38 — Email change links follow the 24-hour cutoff; plain late receipts
 **Asked:** Follow-up to 2f9d0e8: also drop the cancel link inside the last 24 hours, and stop late payment receipts saying "See you soon" with a Zoom link.
