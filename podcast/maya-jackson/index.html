@@ -35,7 +35,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/podcast/podcast.css" />
+    <link rel="stylesheet" href="/podcast/podcast.css?v=e29ceb66" />
     <link rel="stylesheet" href="/book/booking.css?v=93e91e1a" />
     <script>document.documentElement.classList.add("js");</script>
     <script src="/podcast/podcast.js" defer></script>
@@ -68,7 +68,10 @@
         "name": "Avery Whitted",
         "url": "https://averywhitted.com/"
       },
-      "sameAs": "https://podcasts.apple.com/us/podcast/maya-jackson-a-beautiful-birthday-cake-of-catastrophe/id6811251314?i=1000803057949",
+      "sameAs": [
+        "https://podcasts.apple.com/us/podcast/maya-jackson-a-beautiful-birthday-cake-of-catastrophe/id6811251314?i=1000803057949",
+        "https://www.youtube.com/watch?v=aUHjYbyYQSw"
+      ],
       "partOfSeries": {
         "@type": "PodcastSeries",
         "name": "90% of the Job",
@@ -128,6 +131,23 @@
               <h1 class="ep-title" id="ep-title">A Beautiful Birthday Cake of Catastrophe</h1>
               <p class="ep-guest">with <span class="hl">Maya Jackson</span></p>
               <p class="ep-meta"><span>Nov 20, 2026</span><span>70 min</span></p>
+            </section>
+
+            <section class="panel player watch" aria-label="Episode video">
+              <div class="player-head">
+                <span class="label">Watch</span>
+                <a class="ext" href="https://www.youtube.com/watch?v=aUHjYbyYQSw" target="_blank" rel="noopener noreferrer">Open on YouTube &nearr;</a>
+              </div>
+              <div class="video-slot">
+                <iframe
+                  title="Watch: Maya Jackson: A Beautiful Birthday Cake of Catastrophe"
+                  src="https://www.youtube-nocookie.com/embed/aUHjYbyYQSw?rel=0"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
             </section>
 
             <section class="panel player" aria-label="Episode player">
