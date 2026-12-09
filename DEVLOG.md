@@ -38,6 +38,11 @@ _Updated 2026-12-06 23:05 EST · branch `podcast-youtube-embeds` (tip: "Podcast:
 ## History
 <!-- newest first -->
 
+### 2026-12-09 — Podcast: Devon Meddock's video set by hand; Eli Pauley's embedded
+- Ep 2 (Devon) was uploaded long before the others, so it isn't in the channel feed's newest 15 and the title match can't find it. Set `youtube_id` IKgfdt0au8U by hand in `podcast/episodes.json` (the sync never overwrites it). The local sync run also picked up Eli Pauley's (rYL2WegwNfk), live at 2 PM today.
+- Backlog eps 4-10 go live one a day at 2 PM through 12/16; the 6-hourly sync should embed each by title. Ep 1 (Erik Gratton) has no video yet.
+- Lesson: an old video can't be matched by renaming it; set its id by hand.
+
 ### 2026-12-06 23:05 — Podcast: embed each episode's YouTube video
 **Asked:** "update website's podcast section to include embedded youtube video for that episode" (part of the 90 POTJ YouTube backlog).
 **Done:**
