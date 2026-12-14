@@ -2893,9 +2893,16 @@
           }
           const photosEl = document.getElementById("credit-modal-photos");
           if (credit.photos && credit.photos.length > 0) {
-            photosEl.innerHTML = credit.photos.map(src =>
-              `<div class="credit-photo"><img src="${src}" alt="Production photo" /></div>`
-            ).join("");
+            // Built with the DOM, not an HTML string: Google read the old template literal as a link and logged a 404.
+            photosEl.replaceChildren(...credit.photos.map(url => {
+              const wrap = document.createElement("div");
+              wrap.className = "credit-photo";
+              const img = document.createElement("img");
+              img.src = url;
+              img.alt = "Production photo";
+              wrap.appendChild(img);
+              return wrap;
+            }));
             photosEl.style.display = "flex";
           } else {
             photosEl.style.display = "none";
