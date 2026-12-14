@@ -1,13 +1,14 @@
 # Dev Log — averywhitted.com (site + booking service)
 
 ## Resume here
-_Updated 2026-12-06 23:05 EST · branch `podcast-youtube-embeds` (tip: "Podcast: embed each episode's YouTube video", not pushed; master = origin/master `f970e0d`) · podcast YouTube embeds committed on the branch, awaiting Avery's OK to push_
+_Updated 2026-12-14 14:35 EST · branch `master` @ `f77586a` (= origin/master; podcast embeds are live) · uncommitted → committed with this log: Search Console 404 fix in `index.html`, not pushed (pushing publishes the site: Avery's OK)_
 
 **Project:** Avery's static site on GitHub Pages (master) plus the in-house booking service in `booking/` (Cloudflare Worker + D1, Stripe, Resend, iCloud CalDAV, Zoom), live at book.averywhitted.com since 2026-09-29.
 **Current goal:** Release two finished changes: Stripe promo codes from the admin page (needs a Stripe key permission first) and the fix that drops cancel links from emails sent after a session is over.
 
 **Where things stand:**
-- Podcast YouTube embeds (2026-12-06), branch `podcast-youtube-embeds`, not pushed: episode pages show a Watch panel (youtube-nocookie) when `youtube_id` is set; `scripts/sync-podcast.py` fills it from the channel feed (UC8XIy-wWaUVETdXTHpb7lwA) by title. Eps 11-12 matched; eps 5-9 match on their own once public on YouTube. Pushing = publishing (public site): Avery's call. Booking notes below are from 11/01 and may be stale.
+- Search Console 404 fix (2026-12-14), committed on master, not pushed: production-photo modal builds `<img>` with the DOM instead of an HTML template string. Google had crawled the literal template `src` as a URL (`/${src}`) and reported a 404.
+- Podcast YouTube embeds (2026-12-06), now on master and live: episode pages show a Watch panel (youtube-nocookie) when `youtube_id` is set; `scripts/sync-podcast.py` fills it from the channel feed (UC8XIy-wWaUVETdXTHpb7lwA) by title. Eps 11-12 matched; eps 5-9 match on their own once public on YouTube. Pushing = publishing (public site): Avery's call. Booking notes below are from 11/01 and may be stale.
 - `booking/src/promos.ts` (validation, plain-English errors) + `booking/src/stripe.ts` (`listPromotionCodes`, `createPromotionCode`, `setPromotionCodeActive`, pinned `Stripe-Version: 2024-06-20`). Endpoints `GET/POST /api/admin/promo-codes`, `POST /api/admin/promo-codes/:id/active`. Nothing stored in D1; no migration.
 - Admin (`booking/admin/app.js.txt`, `promoPanel`, `openNewPromo`, `setPromoActive`): list (working codes, "Show old codes" for off / used up / ended), New promo code dialog (code or "Make one up", % or $ off, optional last day, total uses, private note), Copy link (booking link with ?promo=), Turn off with Undo, Turn on. Booking link dialog suggests working codes.
 - Off-Stripe payments and 15-minute lengths: live since 2026-10-25 (`booking/src/offline.ts`, migration 0020).
@@ -15,10 +16,11 @@ _Updated 2026-12-06 23:05 EST · branch `podcast-youtube-embeds` (tip: "Podcast:
 - 159 tests pass. Promo UI checked in a mock admin (desktop, 375px dark): create, duplicate refusal, off + Undo, copy link; no console errors. Not tried against real Stripe.
 
 **Next steps:**
-1. Avery: Stripe dashboard > Developers > API keys > the booking site's restricted live key > Edit: Coupons = Write, Promotion codes = Write. Without it the panel shows a message saying exactly that.
-2. Commit the cutoff/late-receipt email change if Avery hasn't, then release: `cd "/Users/averywhitted/Documents/GitHub/Landing Page/booking" && npm run release` (no migration).
-3. Make a throwaway code on the live admin, open its Copy link, check Stripe Checkout shows the discount, then turn it off.
-4. Still open: Leslie Davis's $100 cash (profile > $130 session > Record payment); admin phone test from 2026-10-18.
+1. On Avery's OK, push master (Pages deploys). Then in Search Console > Pages > Not found (404), Validate fix.
+2. Avery: Stripe dashboard > Developers > API keys > the booking site's restricted live key > Edit: Coupons = Write, Promotion codes = Write. Without it the panel shows a message saying exactly that.
+3. Commit the cutoff/late-receipt email change if Avery hasn't, then release: `cd "/Users/averywhitted/Documents/GitHub/Landing Page/booking" && npm run release` (no migration).
+4. Make a throwaway code on the live admin, open its Copy link, check Stripe Checkout shows the discount, then turn it off.
+5. Still open: Leslie Davis's $100 cash (profile > $130 session > Record payment); admin phone test from 2026-10-18.
 
 **Waiting on the user / open questions:**
 - The Stripe key permission (step 1).
@@ -37,6 +39,15 @@ _Updated 2026-12-06 23:05 EST · branch `podcast-youtube-embeds` (tip: "Podcast:
 
 ## History
 <!-- newest first -->
+
+### 2026-12-14 14:35 — Search Console: "Not found (404)" and "Alternate page with proper canonical tag"
+**Asked:** Look at a Search Console email listing those two new not-indexed reasons.
+**Done:**
+- Crawled the live site (51 URLs). Two 404s: `/${src}` from the home page and `/cdn-cgi/l/email-protection` from `/book/`.
+- `index.html` credit modal: photos built with `createElement` instead of a template string with a literal `src`, so crawlers no longer see a fake link.
+**Decisions:** `/cdn-cgi/l/email-protection` is Cloudflare's email obfuscation rewriting the mailto links; harmless, left alone (turning off Scrape Shield > Email Address Obfuscation in Cloudflare would remove it; Avery's dashboard). "Alternate page with proper canonical tag" is intended: the old-URL stubs (`about/`, `contact/`, `reels/`, `headshots-1/`, `productions-1/`, `upcoming*/`, `search/`, `averywhitted/`) redirect and canonical to `/`; `resume/` canonicals to the PDF.
+**State:** committed on master, not pushed. Not browser-tested (small DOM change; modal behaviour unchanged by design).
+**Next:** push on Avery's OK, then Validate fix in Search Console.
 
 ### 2026-12-09 — Podcast: Devon Meddock's video set by hand; Eli Pauley's embedded
 - Ep 2 (Devon) was uploaded long before the others, so it isn't in the channel feed's newest 15 and the title match can't find it. Set `youtube_id` IKgfdt0au8U by hand in `podcast/episodes.json` (the sync never overwrites it). The local sync run also picked up Eli Pauley's (rYL2WegwNfk), live at 2 PM today.
