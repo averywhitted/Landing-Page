@@ -1,13 +1,14 @@
 # Dev Log — averywhitted.com (site + booking service)
 
 ## Resume here
-_Updated 2026-12-14 14:35 EST · branch `master` @ `f77586a` (= origin/master; podcast embeds are live) · uncommitted → committed with this log: Search Console 404 fix in `index.html`, not pushed (pushing publishes the site: Avery's OK)_
+_Updated 2026-12-17 20:20 EST · branch `master` @ `34a4374` (= origin/master; 404 fix is live) · committed with this log: workshop-signup form fix in `index.html`, not pushed (pushing publishes the site: Avery's OK)_
 
 **Project:** Avery's static site on GitHub Pages (master) plus the in-house booking service in `booking/` (Cloudflare Worker + D1, Stripe, Resend, iCloud CalDAV, Zoom), live at book.averywhitted.com since 2026-09-29.
 **Current goal:** Release two finished changes: Stripe promo codes from the admin page (needs a Stripe key permission first) and the fix that drops cancel links from emails sent after a session is over.
 
 **Where things stand:**
-- Search Console 404 fix (2026-12-14), committed on master, not pushed: production-photo modal builds `<img>` with the DOM instead of an HTML template string. Google had crawled the literal template `src` as a URL (`/${src}`) and reported a 404.
+- Workshop signup form fix (2026-12-17), committed, not pushed: the "Stay in the loop" modal (`#email-modal`) posted to FormSubmit with the naked email, which was never activated, so signups were not delivered and each one triggered an activation email. Now uses the same FormSubmit alias as Reach Out.
+- Search Console 404 fix (2026-12-14) is pushed and live (photo modal builds `<img>` with the DOM).
 - Podcast YouTube embeds (2026-12-06), now on master and live: episode pages show a Watch panel (youtube-nocookie) when `youtube_id` is set; `scripts/sync-podcast.py` fills it from the channel feed (UC8XIy-wWaUVETdXTHpb7lwA) by title. Eps 11-12 matched; eps 5-9 match on their own once public on YouTube. Pushing = publishing (public site): Avery's call. Booking notes below are from 11/01 and may be stale.
 - `booking/src/promos.ts` (validation, plain-English errors) + `booking/src/stripe.ts` (`listPromotionCodes`, `createPromotionCode`, `setPromotionCodeActive`, pinned `Stripe-Version: 2024-06-20`). Endpoints `GET/POST /api/admin/promo-codes`, `POST /api/admin/promo-codes/:id/active`. Nothing stored in D1; no migration.
 - Admin (`booking/admin/app.js.txt`, `promoPanel`, `openNewPromo`, `setPromoActive`): list (working codes, "Show old codes" for off / used up / ended), New promo code dialog (code or "Make one up", % or $ off, optional last day, total uses, private note), Copy link (booking link with ?promo=), Turn off with Undo, Turn on. Booking link dialog suggests working codes.
@@ -16,7 +17,7 @@ _Updated 2026-12-14 14:35 EST · branch `master` @ `f77586a` (= origin/master; p
 - 159 tests pass. Promo UI checked in a mock admin (desktop, 375px dark): create, duplicate refusal, off + Undo, copy link; no console errors. Not tried against real Stripe.
 
 **Next steps:**
-1. On Avery's OK, push master (Pages deploys). Then in Search Console > Pages > Not found (404), Validate fix.
+1. On Avery's OK, push master (Pages deploys); then submit the "Get notified" form once on the live site and confirm the email arrives. Search Console > Pages > Not found (404): Validate fix, if not done.
 2. Avery: Stripe dashboard > Developers > API keys > the booking site's restricted live key > Edit: Coupons = Write, Promotion codes = Write. Without it the panel shows a message saying exactly that.
 3. Commit the cutoff/late-receipt email change if Avery hasn't, then release: `cd "/Users/averywhitted/Documents/GitHub/Landing Page/booking" && npm run release` (no migration).
 4. Make a throwaway code on the live admin, open its Copy link, check Stripe Checkout shows the discount, then turn it off.
@@ -39,6 +40,13 @@ _Updated 2026-12-14 14:35 EST · branch `master` @ `f77586a` (= origin/master; p
 
 ## History
 <!-- newest first -->
+
+### 2026-12-17 20:20 — Workshop signup form: use the FormSubmit alias
+**Asked:** Why two FormSubmit "Activate form" emails arrived minutes apart.
+**Done:** `index.html` email-signup modal `action` changed from `formsubmit.co/<naked email>` to `formsubmit.co/2771fbc4857b8d9da1dda5bc579fa85a` (the alias the Reach Out form already uses). The naked-email form dated from `53a3f97` (2026-04-20) and was never activated, so its signups were likely held/dropped; two submissions = two activation emails.
+**Decisions:** Alias over clicking "Activate" for the naked address: keeps the email out of public HTML (repo and site are public) and reuses an already-working endpoint.
+**State:** committed with this log, not pushed. Not tested live.
+**Next:** push on Avery's OK, then test-submit the form.
 
 ### 2026-12-14 14:35 — Search Console: "Not found (404)" and "Alternate page with proper canonical tag"
 **Asked:** Look at a Search Console email listing those two new not-indexed reasons.
