@@ -6,8 +6,9 @@
 
 The feed is the source of truth for each episode's title, date, length, description,
 links, season, and episode number, so edit those in Spotify for Podcasters, not in
-episodes.json. Never overwritten: slug, meta_description and youtube_id. An episode with no season
-or number in the feed joins the latest season with the next free number.
+episodes.json. Never overwritten: slug, meta_description, spotify_episode_id, youtube_id, and the
+hand-written hook, blurb, guest_credit and photo_position. An episode with no season or number in the
+feed joins the latest season with the next free number.
 
 Titles written as "Guest: Headline" get a guest line, when the guest's name also
 appears in the description. Any other title is shown as-is.
@@ -21,7 +22,17 @@ youtube_id is filled in from the channel's public feed (newest 15 uploads), matc
 video whose title is the episode title, optionally followed by " | ..." (for example
 "Devon Meddock: They Asked You to be There | 90% of the Job EP 2"). Shorts are skipped.
 To set or fix one by hand, put the 11-character video id in episodes.json; the sync
-never overwrites it. Standard library only.
+never overwrites it. Each video's thumbnail is saved to podcast/thumbs/<slug>.webp and
+refreshed on every run, so a new thumbnail on YouTube reaches the site by itself.
+
+Spotify: the feed's own link for each episode redirects to its Spotify page, which gives
+the id the player needs. Until an episode has one, its page falls back to Apple's player.
+
+Optional, by hand in episodes.json: hook (the audition story in one line, shown first on
+the episode's card; without it the card leads with the headline), blurb (short text for when it's
+the latest episode; without it the summary shows), guest_credit (under the guest's
+photo) and photo_position (CSS object-position, to keep a face in frame). A guest joins the
+photo wall once podcast/guests/<slug>.webp exists. Standard library only.
 """
 import argparse
 import json
@@ -40,14 +51,17 @@ DATA_PATH = ROOT / "podcast" / "episodes.json"
 ITUNES_NS = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 FIELD_ORDER = [
     "season", "number", "slug", "title", "guest", "headline", "guid", "published", "duration_seconds",
-    "apple_episode_id", "apple_episode_slug", "youtube_id", "summary", "meta_description", "links",
+    "apple_episode_id", "apple_episode_slug", "spotify_episode_id", "youtube_id", "summary", "meta_description",
+    "hook", "blurb", "guest_credit", "photo_position", "links",
 ]
+THUMBS = ROOT / "podcast" / "thumbs"
+USER_AGENT = "averywhitted.com podcast sync (+https://averywhitted.com)"
 YOUTUBE_CHANNEL = "UC8XIy-wWaUVETdXTHpb7lwA"
 YT_NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "averywhitted.com podcast sync (+https://averywhitted.com)"})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read()
 
@@ -145,6 +159,7 @@ def parse_feed(xml_bytes):
         published = parsedate_to_datetime(text("pubDate")).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         items.append({
             "guid": text("guid"),
+            "page": text("link"),
             "title": title,
             "guest": guest,
             "headline": headline,
@@ -205,6 +220,46 @@ def match_youtube(episodes, videos):
                 found.append(ep["title"])
                 break
     return found
+
+
+def fill_spotify(episodes, feed):
+    """Fill in spotify_episode_id where it's missing. Returns the titles that got one. Never fails the sync."""
+    pages = {item["guid"]: item["page"] for item in feed}
+    found = []
+    for ep in episodes:
+        page = pages.get(ep.get("guid"), "")
+        if ep.get("spotify_episode_id") or not page.startswith("https://podcasters.spotify.com/"):
+            continue
+        try:
+            req = urllib.request.Request(page, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                m = re.match(r"https://open\.spotify\.com/episode/([A-Za-z0-9]{22})\b", resp.geturl())
+        except Exception as err:  # noqa: BLE001 (the page falls back to Apple's player until the next run)
+            print(f"Spotify page not read for {ep['title']} ({err})")
+            continue
+        if m:
+            ep["spotify_episode_id"] = m.group(1)
+            found.append(ep["title"])
+    return found
+
+
+def save_thumbnails(episodes):
+    """Save each video's current YouTube thumbnail. Returns the slugs that changed. Never fails the sync."""
+    changed = []
+    THUMBS.mkdir(exist_ok=True)
+    for ep in episodes:
+        if not ep.get("youtube_id"):
+            continue
+        try:
+            image = fetch(f"https://i.ytimg.com/vi_webp/{ep['youtube_id']}/maxresdefault.webp")
+        except Exception as err:  # noqa: BLE001 (keep the thumbnail we have)
+            print(f"thumbnail not read for {ep['title']} ({err})")
+            continue
+        out = THUMBS / f"{ep['slug']}.webp"
+        if image[:4] == b"RIFF" and image[8:12] == b"WEBP" and not (out.exists() and out.read_bytes() == image):
+            out.write_bytes(image)
+            changed.append(ep["slug"])
+    return changed
 
 
 def auto_meta_description(summary):
@@ -281,6 +336,7 @@ def main():
     apple = apple_episodes(show["apple_show_id"])
     added, updated, waiting = merge(episodes, feed, apple)
     videos = match_youtube(episodes, youtube_videos(YOUTUBE_CHANNEL))
+    players = fill_spotify(episodes, feed)
 
     data["episodes"] = [ordered(ep) for ep in sorted(episodes, key=lambda e: e["published"])]
     new_text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
@@ -288,6 +344,7 @@ def main():
     print(f"added:   {added or 'none'}")
     print(f"updated: {updated or 'none'}")
     print(f"videos:  {videos or 'none'}")
+    print(f"spotify: {players or 'none'}")
     if waiting:
         print(f"waiting for Apple Podcasts to list: {waiting}")
     if args.dry_run:
@@ -296,6 +353,7 @@ def main():
     if new_text != DATA_PATH.read_text(encoding="utf-8"):
         DATA_PATH.write_text(new_text, encoding="utf-8")
         print("wrote podcast/episodes.json")
+    print(f"thumbs:  {save_thumbnails(data['episodes']) or 'none'}")
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build-podcast.py")], check=True)
 
 
