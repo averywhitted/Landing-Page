@@ -9,7 +9,14 @@
     "meta_description": "90% of the Job is a podcast about surviving auditions as a working actor, hosted by Avery Whitted. Conversations, stories, and honest advice.",
     "apple_show_id": "6811251314",
     "apple_show_slug": "90-of-the-job-surviving-auditions-as-a-working-actor",
-    "rss": "https://anchor.fm/s/1171d7398/podcast/rss"
+    "rss": "https://anchor.fm/s/1171d7398/podcast/rss",
+    "spotify_show_id": "397N8TzKHg7xfWdEKWrb1K",
+    "youtube_channel_id": "UC8XIy-wWaUVETdXTHpb7lwA",
+    "next_season": {
+      "number": 2,
+      "starts": "January 2027"
+    },
+    "email": "90potj@averywhitted.com"
   },
   "episodes": [
     {
@@ -45,7 +52,11 @@
           "text": "Natalie C. Parker",
           "url": "https://www.goodreads.com/author/show/5831672.Natalie_C_Parker?from_search=true&from_srp=true"
         }
-      ]
+      ],
+      "spotify_episode_id": "1ZPlkbCCXynVQxpiHzc2ob",
+      "hook": "The worst audition he ever had, how he fell flat on his face, and how he picked himself back up and tried again.",
+      "guest_credit": "Elf (tour), Mrs. Maisel",
+      "photo_position": "31% 50%"
     },
     {
       "season": 1,
@@ -73,7 +84,10 @@
           "text": "@avery_whitted",
           "url": "https://www.instagram.com/avery_whitted/"
         }
-      ]
+      ],
+      "spotify_episode_id": "1trKd0DiZ8iQzEDXCfuWpA",
+      "hook": "A disastrous French audition, and the simple mindset shift that helped her most.",
+      "guest_credit": "The Imbible (off-Broadway)"
     },
     {
       "season": 1,
@@ -105,7 +119,10 @@
           "text": "The House of Bernarda Alba at Mason Gross School of the Arts",
           "url": "https://secure.masongross.rutgers.edu/25329/"
         }
-      ]
+      ],
+      "spotify_episode_id": "7m9i3tIUXCo2E58NPOv6Z5",
+      "hook": "Auditioning for an ASL version of Hamlet, and a disastrous Crest commercial.",
+      "guest_credit": "Director, actor, teacher"
     },
     {
       "season": 1,
@@ -137,7 +154,10 @@
           "text": "Broom Play tickets",
           "url": "https://www.broomplay.com/"
         }
-      ]
+      ],
+      "spotify_episode_id": "7AndC57sF0CVxA7VnYQn1t",
+      "hook": "The story of a particularly messy commercial audition.",
+      "guest_credit": "Cloak & Dagger, The Noel Diary"
     },
     {
       "season": 1,
@@ -165,7 +185,10 @@
           "text": "@avery_whitted",
           "url": "https://www.instagram.com/avery_whitted/"
         }
-      ]
+      ],
+      "spotify_episode_id": "1CKSMx7qW2T0HzPG1XEiHk",
+      "hook": "The worst audition he ever had, featuring a plate of very, very thin roast beef.",
+      "guest_credit": "Hamilton (national tour)"
     },
     {
       "season": 1,
@@ -197,7 +220,11 @@
           "text": "Dance Class with Elijah",
           "url": "https://www.facebook.com/share/r/1Fto5QAPFz/"
         }
-      ]
+      ],
+      "spotify_episode_id": "1t1Ifqly6mWF9u1Nm8KPPa",
+      "hook": "The time he learned the wrong character for an audition and committed to it completely.",
+      "guest_credit": "10 Minutes, The Founder’s Keeper",
+      "photo_position": "69% 50%"
     },
     {
       "season": 1,
@@ -233,7 +260,11 @@
           "text": "Queens for a Day",
           "url": "https://www.imdb.com/title/tt44111567/"
         }
-      ]
+      ],
+      "spotify_episode_id": "6uuKpYVQr3KFMifu0ZSzYJ",
+      "hook": "The disastrous first audition in Vancouver that a musical director remembered years later.",
+      "guest_credit": "Stick, Avenue Q",
+      "photo_position": "69% 50%"
     },
     {
       "season": 1,
@@ -265,7 +296,11 @@
           "text": "HOMEbirth short film",
           "url": "https://www.imdb.com/title/tt41671492/?ref_=nm_flmg_job_1_accord_2_cdt_t_1"
         }
-      ]
+      ],
+      "spotify_episode_id": "5Ay0VETasSBgwnpCZjDhhA",
+      "hook": "The time his first scene on Power called for a... questionable skill.",
+      "guest_credit": "SEAL Team, Power, Insecure",
+      "photo_position": "69% 50%"
     },
     {
       "season": 1,
@@ -301,7 +336,11 @@
           "text": "In Fading Light (IMDb)",
           "url": "https://pro.imdb.com/title/tt37280204/?ref_=nmcr_flmg_unrel_cdt_t_1"
         }
-      ]
+      ],
+      "spotify_episode_id": "2PYwo05jr6rtAMjQuV23O1",
+      "hook": "The audition where adrenaline gave her a sudden stutter.",
+      "guest_credit": "FBI, My Scary Indian Wedding",
+      "photo_position": "82% 50%"
     },
     {
       "season": 1,
@@ -323,7 +362,10 @@
           "text": "BALLS: The Monster-Catchin' Musical Comédy",
           "url": "https://www.ballsmusical.com/"
         }
-      ]
+      ],
+      "spotify_episode_id": "6qGYs9yYJd0gtWoXp29RBh",
+      "hook": "The Avenue Q audition that somehow turned into a sing-along.",
+      "guest_credit": "American Horror Story, Law & Order"
     },
     {
       "season": 1,
@@ -349,7 +391,11 @@
           "text": "Maya's photography",
           "url": "https://mlojackso.myportfolio.com/"
         }
-      ]
+      ],
+      "spotify_episode_id": "24VDkAE0HhSy48hOkueRsA",
+      "hook": "The audition where she ululated too soon, then popped her head back in the room to apologize.",
+      "guest_credit": "Cincinnati Playhouse",
+      "photo_position": "56% 50%"
     },
     {
       "season": 1,
@@ -366,7 +412,12 @@
       "youtube_id": "ThhcMxesBdo",
       "summary": "In this special episode, Josh Marx (Alabama Shakespeare Festival, San Jose Stage, and a whole lot more) tells us how he went from the stage to leading Learning and Development at PlayStation. He talks about why choosing between acting and a stable career isn't a binary decision, how the skills actors already have are in demand far outside the industry, and what AI means for performers.",
       "meta_description": "In this special episode, Josh Marx (Alabama Shakespeare Festival, San Jose Stage, and a whole lot more) tells us how he went from... 90% of the Job, hosted by Avery Whitted.",
-      "links": []
+      "links": [],
+      "spotify_episode_id": "0mldkQSMhdSzoz5j3zE7EE",
+      "hook": "How he went from the stage to leading Learning and Development at PlayStation.",
+      "guest_credit": "Alabama Shakespeare Festival",
+      "photo_position": "81% 50%",
+      "blurb": "Josh Marx tells us how he went from the stage to leading Learning and Development at PlayStation, and why choosing between acting and a stable career isn't a binary decision."
     },
     {
       "season": 1,
@@ -381,7 +432,9 @@
       "apple_episode_slug": "a-quick-update-and-season-2",
       "summary": "Just a quick update: 90% of the Job is taking a little break for the holidays. Season 2 is coming in January with new episodes, new guests and new stories. Until then, leave a rating, a review or a comment and let us know what's landed for you so far, and share an episode with anyone who'd get something out of it. Thank you all so much for listening!",
       "meta_description": "Just a quick update: 90% of the Job is taking a little break for the holidays. Season 2 is coming in January with new episodes... 90% of the Job, hosted by Avery Whitted.",
-      "links": []
+      "links": [],
+      "spotify_episode_id": "2fFHWmPTa1EJyvunpUiIh0",
+      "hook": "Season 2 is coming"
     }
   ]
 }

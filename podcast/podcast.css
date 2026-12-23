@@ -188,32 +188,7 @@ header nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; just
 }
 .back:hover { color: var(--a); }
 
-/* ── Show hub ── */
-.show-hero { margin-top: 32px; padding: 44px; position: relative; }
-.show-hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
-.show-title {
-  font-family: var(--display);
-  text-transform: uppercase;
-  letter-spacing: 0.005em;
-  font-size: clamp(2.25rem, 6vw, 3.75rem);
-  line-height: 0.95;
-  margin: 0 0 8px;
-}
-.show-tagline { font-weight: 500; font-size: 1.125rem; color: var(--muted); margin: 0 0 18px; }
-.show-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.show-cover {
-  display: block;
-  width: 240px;
-  height: 240px;
-  border-radius: 28px;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  object-fit: cover;
-}
-
-.eps-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px; margin: 44px 0 16px; }
-.eps-head-left { display: flex; align-items: baseline; gap: 14px; }
-
+/* ── Newest/oldest toggle (episode list beside each episode) ── */
 .sort { display: none; align-items: center; gap: 6px; }
 .js .sort { display: flex; }
 .sort-label { margin-right: 4px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
@@ -235,65 +210,6 @@ header nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; just
 .sort-btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #ffffff; }
 .sort-sm { gap: 4px; }
 .sort-sm .sort-btn { padding: 4px 10px; font-size: 0.625rem; }
-.eps-title {
-  font-family: var(--display);
-  text-transform: uppercase;
-  letter-spacing: 0.005em;
-  font-size: 1.75rem;
-  line-height: 1;
-  margin: 0;
-}
-.eps-count { font-family: var(--mono); font-size: 0.75rem; color: var(--faint); }
-.ep-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.ep-card {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 28px;
-  align-items: center;
-  padding: 26px 30px;
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-}
-.ep-card:hover { transform: translateY(-2px); border-color: var(--a); box-shadow: 0 18px 40px rgba(31, 71, 245, 0.12); }
-.ep-card-num {
-  width: 84px;
-  height: 84px;
-  border-radius: 22px;
-  background: var(--lime);
-  color: var(--lime-ink);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 5px;
-  font-family: var(--display);
-  font-size: 1.875rem;
-  line-height: 1;
-}
-.num-season { font-family: var(--body); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1; opacity: 0.7; }
-.ep-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; font-family: var(--mono); font-size: 0.75rem; color: var(--faint); }
-.ep-card-meta .tag { margin: 0; }
-.ep-card-title {
-  font-family: var(--display);
-  text-transform: uppercase;
-  letter-spacing: 0.005em;
-  font-size: 1.5rem;
-  line-height: 1.02;
-  margin: 0 0 6px;
-}
-.ep-card-guest { font-weight: 600; color: var(--muted); margin: 0 0 8px; font-size: 0.9375rem; }
-.ep-card-summary {
-  font-family: var(--mono);
-  letter-spacing: -0.03em;
-  font-size: 0.8438rem;
-  line-height: 1.7;
-  color: var(--muted);
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.ep-card-cta { font-size: 0.7812rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--a); white-space: nowrap; }
 
 /* ── Episode page ── */
 .ep-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
@@ -322,10 +238,11 @@ header nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; just
 .ep-meta span + span::before { content: "·"; margin: 0 10px; }
 
 .player { padding: 22px 24px 24px; }
-.player-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
-.ext { font-size: 0.75rem; font-weight: 600; color: var(--faint); }
-.ext:hover { color: var(--a); }
+.listen-on { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin: 12px 0 0; font-size: 0.875rem; font-weight: 600; }
+.listen-on a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.listen-on a:hover { color: var(--a); }
+@media (max-width: 560px) { .listen-on .label { width: 100%; } }
 .player-slot { border-radius: 12px; min-height: 175px; }
 .player-slot iframe { display: block; width: 100%; height: 175px; border: 0; border-radius: 12px; }
 .video-slot { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
@@ -460,8 +377,6 @@ a.rail-item:hover { background: var(--a-soft); }
 @media (max-width: 900px) {
   .ep-layout { grid-template-columns: 1fr; }
   .ep-rail { position: static; }
-  .show-hero-grid { grid-template-columns: 1fr; }
-  .show-cover { order: -1; width: 150px; height: 150px; border-radius: 22px; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 18px 12px 72px; }
@@ -470,7 +385,6 @@ a.rail-item:hover { background: var(--a-soft); }
   .brand-sub { font-size: 0.6562rem; letter-spacing: 0.08em; }
   header nav { justify-content: flex-start; }
   .pill { font-size: 0.6875rem; padding: 7px 12px; }
-  .show-hero { padding: 26px 22px; margin-top: 22px; }
   .ep-hero { padding: 26px 22px; }
   .notes { padding: 24px 22px; }
   .cta { padding: 24px 22px; }
@@ -478,10 +392,5 @@ a.rail-item:hover { background: var(--a-soft); }
   .ep-pager { grid-template-columns: 1fr; }
   .pager.next { text-align: left; align-items: flex-start; }
   .pager.is-empty { display: none; }
-  .ep-card { grid-template-columns: auto 1fr; gap: 16px; padding: 20px; }
-  .ep-card-num { width: 60px; height: 60px; border-radius: 16px; font-size: 1.375rem; gap: 3px; }
-  .ep-card-num .num-season { font-size: 0.5625rem; }
-  .ep-card-cta { grid-column: 2; }
-  .ep-card-title { font-size: 1.25rem; }
   .footer { flex-direction: column; text-align: center; }
 }
