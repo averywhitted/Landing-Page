@@ -430,7 +430,7 @@ def hub_page():
               <div class="fol"><p class="eye">Follow on</p><div class="fi">{follow}</div></div>
             </div>
             <div>
-              <img class="cover" src="/podcast/cover.webp" width="600" height="600" alt="{esc(COVER_ALT)}" decoding="async" />
+              <img class="cover" src="{versioned("podcast/cover.webp")}" width="600" height="600" alt="{esc(COVER_ALT)}" decoding="async" />
               <div class="award">
                 <img src="{laurel}" width="25" height="52" alt="" />
                 <div><p class="hz aw1">Spotify Wrapped 2026</p><p class="hz aw2">Breakout Show<br />Longform Fave<br />Highly Recommended</p></div>
