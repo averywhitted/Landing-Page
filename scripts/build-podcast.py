@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def asset_version(path):
     """Fingerprint of a booking file, so pages always load its latest copy
-    (the same tag booking/scripts/stamp-assets.py writes)."""
+    (the same tag booking/scripts/stamp-assets.py writes; that script is in the private booking repo checked out at booking/)."""
     return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:8]
 SITE = "https://averywhitted.com"
 DATA = json.loads((ROOT / "podcast" / "episodes.json").read_text(encoding="utf-8"))

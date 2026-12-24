@@ -5,3 +5,9 @@ __pycache__/
 
 # Private planning notes (never published or committed)
 sidetrack-*.md
+
+# The booking service is a separate PRIVATE repo, checked out inside this folder at booking/.
+# Git-ignoring it keeps the two repos apart (nothing private can be committed or published from here).
+/booking/
+# The dev log lives in the private repo; this is a local symlink to booking/DEVLOG.md.
+/DEVLOG.md
