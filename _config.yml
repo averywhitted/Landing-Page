@@ -1,6 +1,9 @@
 # GitHub Pages settings.
-# Keep the booking service's source code out of the published website.
+# Keep the booking service's source code and the site's own build scripts out of
+# the published website. (The podcast sync workflow runs them from its own
+# checkout of the repo, not from the live site.)
 exclude:
   - booking
+  - scripts
   - "sidetrack-*.md"
   - DEVLOG.md
